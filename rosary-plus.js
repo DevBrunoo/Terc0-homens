@@ -236,7 +236,7 @@ function cuiudoRosary(){
   '<section class="mystery-layout rosary-plus-layout"><div class="mystery-visual rosary-photo-wrap">'+
    '<span class="eyebrow">'+['I','II','III','IV','V'][state.mystery]+' · '+escapeHtml(cuiudoGroupName(state.group))+'</span>'+
    '<h2 class="rosary-mystery-title">'+escapeHtml(loc.title)+'</h2><small class="rosary-mystery-reference">'+escapeHtml(m.ref)+'</small>'+
-   '<div class="rosary-painting"><img src="'+escapeHtml(art.url)+'" alt="'+escapeHtml(artworkAlt+loc.title)+'" loading="eager" decoding="async" width="800" height="1000" '+
+   '<div class="rosary-painting" data-mystery="'+escapeHtml(m.id)+'"><img src="'+escapeHtml(art.url)+'" alt="'+escapeHtml(artworkAlt+loc.title)+'" loading="eager" decoding="async" width="800" height="1000" '+
     'onerror="if(!this.dataset.fallback){this.dataset.fallback=1;this.src=\'./assets/misterios/'+m.id+'.svg\';}">'+
    '</div>'+
    '<span class="rosary-art-credit">'+credits+'</span>'+

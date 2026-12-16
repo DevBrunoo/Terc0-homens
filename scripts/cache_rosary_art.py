@@ -8,6 +8,7 @@ fallback de acessibilidade, se uma fonte estiver temporariamente indisponível.
 """
 from __future__ import annotations
 
+import argparse
 import html
 import io
 import json
@@ -38,7 +39,7 @@ SEARCHES={
  'cruz':['Christ Carrying the Cross El Greco','Carrying the Cross Titian painting'],
  'crucificacao':['Christ on the Cross Velazquez','Crucifixion Jesus Christ painting','Crucifixion Christ 1600 painting','Jesus crucified painting'],
  'ressurreicao':['Resurrection of Christ Perugino','Resurrection Jesus Christ painting','Resurrection of Christ fresco','Christ risen painting'],
- 'ascensao':['Ascension of Christ Giotto','Ascension of Christ painting'],
+ 'ascensao':['Benvenuto Tisi da Garofalo - Ascension of Christ - WGA08474.jpg'],
  'pentecostes':['Pentecost El Greco painting','Pentecost painting descent Holy Spirit'],
  'assuncao':['Assumption of the Virgin Titian','Assumption of Mary Rubens painting'],
  'coroacao':['Coronation of the Virgin Fra Angelico','Coronation of the Virgin painting'],
@@ -48,6 +49,30 @@ SEARCHES={
  'transfiguracao':['Transfiguration Raphael painting','Transfiguration of Jesus painting'],
  'eucaristia':['Last Supper Leonardo da Vinci','Institution of the Eucharist painting','Last Supper painting Jesus']
 }
+# Obras escolhidas após verificação visual: não trocar por resultados de busca.
+CURATED={'ascensao':'File:Benvenuto Tisi da Garofalo - Ascension of Christ - WGA08474.jpg'}
+GALLERY=ROOT/'rosary-artwork.js'
+def source_for(title):
+ return 'https://commons.wikimedia.org/wiki/'+quote(title.replace(' ','_'),safe=':_(),-')
+def read_gallery():
+ try:
+  text=GALLERY.read_text(encoding='utf-8')
+  return json.loads(text.split('Object.freeze(',1)[1].rsplit(');',1)[0])
+ except (OSError,IndexError,ValueError):
+  return {}
+def valid_local(key,entry,dest):
+ if not isinstance(entry,dict) or entry.get('url')!='./assets/misterios/fotos/'+key+'.webp':return False
+ if not all(entry.get(field) for field in ('credit','source','license')):return False
+ if key in CURATED and (entry['source']!=source_for(CURATED[key]) or entry['license']!='Public domain'):return False
+ try:
+  if dest.stat().st_size<9000:return False
+  with Image.open(dest) as im:
+   if im.format!='WEBP' or min(im.size)<360:return False
+   im.verify()
+  return True
+ except (OSError,ValueError):
+  return False
+
 SKIP=('graphic','icon','poster','statue','sculpture','glass','fresco reproduction photograph','cartoon','meme','diagram','advertisement')
 def fetch(url,params=None,timeout=50):
  for attempt in range(3):
@@ -84,6 +109,15 @@ def score(page,query):
  title_clean=title.replace('file:','').split('(')[0]
  return hits*6+geometry+min(len(words),6)-(9 if 'detail' in title else 0)
 def resolve_art(key):
+ if key in CURATED:
+  query={'action':'query','titles':CURATED[key],'prop':'imageinfo',
+         'iiprop':'url|size|extmetadata','format':'json','formatversion':'2'}
+  pages=json.loads(fetch(API,query).decode('utf-8')).get('query',{}).get('pages',[])
+  for page in pages:
+   info=(page.get('imageinfo') or [{}])[0]
+   if page.get('title')==CURATED[key] and license_ok(info) and info.get('url'):
+    return [(100,page,info['url'])]
+  raise RuntimeError('obra curada não encontrada ou licença indisponível: '+CURATED[key])
  considered=[]
  for q in SEARCHES[key]:
   try:
@@ -100,18 +134,29 @@ def resolve_art(key):
   if considered and considered[0][0]>=15:break
  if not considered:raise RuntimeError('nenhuma reprodução em domínio público verificada')
  return considered
+parser=argparse.ArgumentParser(description=__doc__)
+parser.add_argument('--refresh',action='store_true',help='Rebaixar artes não curadas mesmo quando o arquivo local é válido')
+args=parser.parse_args()
+previous=read_gallery()
 used=set()
 gallery={}
 ok=0
 for key in SEARCHES:
  print('MISTÉRIO',key,flush=True)
  dest=OUT/(key+'.webp')
+ entry=previous.get(key)
+ if valid_local(key,entry,dest) and (key in CURATED or not args.refresh):
+  gallery[key]=entry
+  used.add(entry['credit'])
+  ok+=1
+  print(' OK preservado',key,flush=True)
+  continue
  try:
   choices=resolve_art(key)
   error=None
   for points,page,url in choices[:12]:
    name=page.get('title','').removeprefix('File:')
-   if name in used:continue
+   if name in used and key not in CURATED:continue
    try:
     blob=fetch(url)
     with Image.open(io.BytesIO(blob)) as im:
@@ -120,11 +165,11 @@ for key in SEARCHES:
      im=ImageOps.exif_transpose(im).convert('RGB')
      im.thumbnail((1000,1330),Image.Resampling.LANCZOS)
      if min(im.size)<360:raise ValueError('resolução insuficiente')
-     im.save(dest,'WEBP',quality=78,method=6)
+     im.save(dest,'WEBP',quality=85 if key in CURATED else 78,method=6)
     if dest.stat().st_size<9000:raise ValueError('WebP incompleto')
     meta=page['imageinfo'][0].get('extmetadata') or {}
     license_name=html.unescape(re.sub('<[^>]*>','',str((meta.get('LicenseShortName') or {}).get('value','Public domain'))))
-    url_source='https://commons.wikimedia.org/wiki/'+quote(page['title'].replace(' ','_'),safe=':_(),-')
+    url_source=source_for(page['title'])
     gallery[key]={'url':'./assets/misterios/fotos/'+key+'.webp','credit':name.replace('_',' '),
       'source':url_source,'license':license_name}
     used.add(name)
@@ -138,6 +183,7 @@ for key in SEARCHES:
    raise RuntimeError(error or 'alternativas esgotadas')
  except Exception as exc:
   print(' FALHA',key,str(exc)[:180],flush=True)
+  if key in CURATED:raise RuntimeError('Não substituir a obra curada por arte incorreta') from exc
   gallery[key]={'url':'./assets/misterios/'+key+'.svg',
     'credit':'Ilustração vetorial original do CUIÚDO','source':'','license':'Arte original'}
 # JS mantém todas as imagens locais e crédito por obra

@@ -68,9 +68,9 @@ const rosaryArtwork=Object.freeze({
   },
   "ascensao": {
     "url": "./assets/misterios/fotos/ascensao.webp",
-    "credit": "Church of the Ascension of Christ in Gładyszów (Ґладышів) - (by Pudelek).jpg",
-    "source": "https://commons.wikimedia.org/wiki/File:Church_of_the_Ascension_of_Christ_in_G%C5%82adysz%C3%B3w_(%D2%90%D0%BB%D0%B0%D0%B4%D1%8B%D1%88%D1%96%D0%B2)_-_(by_Pudelek).jpg",
-    "license": "CC BY-SA 3.0 pl"
+    "credit": "Benvenuto Tisi da Garofalo - Ascension of Christ - WGA08474.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Benvenuto_Tisi_da_Garofalo_-_Ascension_of_Christ_-_WGA08474.jpg",
+    "license": "Public domain"
   },
   "pentecostes": {
     "url": "./assets/misterios/fotos/pentecostes.webp",

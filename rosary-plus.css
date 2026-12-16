@@ -178,3 +178,7 @@
 @media(prefers-reduced-motion:reduce){
  .benedict-hero-art img{transition:none!important}
 }
+
+/* A Ascensão é uma pintura vertical: preserve Cristo e os discípulos por inteiro. */
+.rosary-painting[data-mystery="ascensao"]{aspect-ratio:2/3}
+.rosary-painting[data-mystery="ascensao"] img{object-fit:contain;object-position:center top}

@@ -68,6 +68,15 @@ assert.equal(mysteries.length,20);
 
 const art=runInContext('rosaryArtwork',vm);
 assert.equal(Object.keys(art).length,20);
+// A Ascensão deve ser a pintura de Cristo, nunca uma foto de uma igreja homônima.
+assert.match(art.ascensao.source,/Benvenuto_Tisi_da_Garofalo_-_Ascension_of_Christ_-_WGA08474\.jpg$/);
+assert.equal(art.ascensao.license,'Public domain');
+runInContext('state.tab="terco";state.appLang="pt";state.group="gloriosos";state.mystery=1;render()',vm);
+assert.match(mount.innerHTML,/data-mystery="ascensao"/);
+assert.match(mount.innerHTML,/assets\/misterios\/fotos\/ascensao\.webp/);
+assert.match(mount.innerHTML,/A Ascensão de Jesus ao Céu/);
+assert.match(read('rosary-plus.css'),/\.rosary-painting\[data-mystery="ascensao"\]\s*\{aspect-ratio:2\/3\}/);
+
 for(const [id,obj] of Object.entries(art)){
  assert.match(obj.url,/^\.\/assets\/misterios\/fotos\/[a-z-]+\.webp$/,'arte local: '+id);
  const p=new URL(obj.url.slice(2),import.meta.url);
