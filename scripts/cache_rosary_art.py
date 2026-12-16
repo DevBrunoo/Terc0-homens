@@ -42,7 +42,7 @@ SEARCHES={
  'ascensao':['Benvenuto Tisi da Garofalo - Ascension of Christ - WGA08474.jpg'],
  'pentecostes':['Pentecost El Greco painting','Pentecost painting descent Holy Spirit'],
  'assuncao':['Assumption of the Virgin Titian','Assumption of Mary Rubens painting'],
- 'coroacao':['Coronation of the Virgin Fra Angelico','Coronation of the Virgin painting'],
+ 'coroacao':['Velázquez - Coronación de la Virgen (Museo del Prado, h. 1645).jpg'],
  'batismo':['Baptism of Christ Verrocchio','Baptism of Christ Piero della Francesca'],
  'cana':['Wedding at Cana Veronese','Marriage at Cana painting'],
  'reino':['Christ Preaching Rembrandt','Sermon on the Mount Carl Bloch','Jesus preaching painting'],
@@ -50,7 +50,8 @@ SEARCHES={
  'eucaristia':['Last Supper Leonardo da Vinci','Institution of the Eucharist painting','Last Supper painting Jesus']
 }
 # Obras escolhidas após verificação visual: não trocar por resultados de busca.
-CURATED={'ascensao':'File:Benvenuto Tisi da Garofalo - Ascension of Christ - WGA08474.jpg'}
+CURATED={'ascensao':'File:Benvenuto Tisi da Garofalo - Ascension of Christ - WGA08474.jpg',
+         'coroacao':'File:Velázquez - Coronación de la Virgen (Museo del Prado, h. 1645).jpg'}
 GALLERY=ROOT/'rosary-artwork.js'
 def source_for(title):
  return 'https://commons.wikimedia.org/wiki/'+quote(title.replace(' ','_'),safe=':_(),-')

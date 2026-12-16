@@ -86,8 +86,8 @@ const rosaryArtwork=Object.freeze({
   },
   "coroacao": {
     "url": "./assets/misterios/fotos/coroacao.webp",
-    "credit": "Coronation of the Virgin - Fra Angelico - Louvre.jpg",
-    "source": "https://commons.wikimedia.org/wiki/File:Coronation_of_the_Virgin_-_Fra_Angelico_-_Louvre.jpg",
+    "credit": "Velázquez - Coronación de la Virgen (Museo del Prado, h. 1645).jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Vel%C3%A1zquez_-_Coronaci%C3%B3n_de_la_Virgen_(Museo_del_Prado,_h._1645).jpg",
     "license": "Public domain"
   },
   "batismo": {

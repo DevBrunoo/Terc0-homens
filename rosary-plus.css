@@ -182,3 +182,7 @@
 /* A Ascensão é uma pintura vertical: preserve Cristo e os discípulos por inteiro. */
 .rosary-painting[data-mystery="ascensao"]{aspect-ratio:2/3}
 .rosary-painting[data-mystery="ascensao"] img{object-fit:contain;object-position:center top}
+
+/* Preserve Maria, Jesus, o Pai, o Espírito Santo e a coroa. */
+.rosary-painting[data-mystery="coroacao"]{aspect-ratio:3/4}
+.rosary-painting[data-mystery="coroacao"] img{object-fit:contain;object-position:center center}

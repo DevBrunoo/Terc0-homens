@@ -77,6 +77,15 @@ assert.match(mount.innerHTML,/assets\/misterios\/fotos\/ascensao\.webp/);
 assert.match(mount.innerHTML,/A Ascensão de Jesus ao Céu/);
 assert.match(read('rosary-plus.css'),/\.rosary-painting\[data-mystery="ascensao"\]\s*\{aspect-ratio:2\/3\}/);
 
+
+// A Coroação mostra Maria sendo coroada pela Santíssima Trindade.
+assert.equal(art.coroacao.source,"https://commons.wikimedia.org/wiki/File:Vel%C3%A1zquez_-_Coronaci%C3%B3n_de_la_Virgen_(Museo_del_Prado,_h._1645).jpg");
+assert.equal(art.coroacao.license,'Public domain');
+runInContext('state.tab="terco";state.appLang="pt";state.group="gloriosos";state.mystery=4;render()',vm);
+assert.match(mount.innerHTML,/data-mystery="coroacao"/);
+assert.match(mount.innerHTML,/assets\/misterios\/fotos\/coroacao\.webp/);
+assert.match(mount.innerHTML,/A Coroação de Maria no Céu/);
+assert.match(read('rosary-plus.css'),/\.rosary-painting\[data-mystery="coroacao"\]\s*\{aspect-ratio:3\/4\}/);
 for(const [id,obj] of Object.entries(art)){
  assert.match(obj.url,/^\.\/assets\/misterios\/fotos\/[a-z-]+\.webp$/,'arte local: '+id);
  const p=new URL(obj.url.slice(2),import.meta.url);
