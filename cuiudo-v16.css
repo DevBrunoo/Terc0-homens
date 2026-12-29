@@ -3286,3 +3286,19 @@
  .today-goals-form>.goal-create-priority select{font-size:10px;padding:5px 4px}
  .today-goals-form>.goal-create-duration input{max-width:47px;font-size:12px}
 }
+
+/* Projeto de vida — checklist privado, com o mesmo sistema visual das metas. */
+.today-goals>.goals-life-plan{display:grid;gap:12px;margin:12px 0;padding:16px;min-width:0}
+.goals-life-plan .life-plan-goal{font-weight:740;color:var(--ink);font-size:14px;margin-top:4px}
+.life-plan-encouragement,.life-plan-weekly{color:var(--subink);font-size:12px;line-height:1.6;margin:0}
+.life-plan-stat{color:var(--subink);font-size:12px}
+.life-plan-stat strong{font-size:18px;color:var(--ink);font-variant-numeric:tabular-nums}
+.life-plan-progress{height:5px;border-radius:4px;overflow:hidden;background:var(--line)}
+.life-plan-progress span{display:block;height:100%;border-radius:4px;background:#27865c}
+.life-plan-list{display:grid;gap:6px}
+.life-plan-item{display:flex;align-items:center;gap:10px;padding:10px 8px;border:1px solid var(--line);border-radius:10px;cursor:pointer;color:var(--ink);line-height:1.45;font-size:13px}
+.life-plan-item input{flex:0 0 auto;width:20px;height:20px;margin:0;accent-color:#27865c}
+.life-plan-item input:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.life-plan-item:has(input:checked){border-color:#27865c}
+.life-plan-footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;color:var(--subink);font-size:11px;line-height:1.5}
+@media(max-width:430px){.today-goals>.goals-life-plan{padding:12px}.life-plan-item{font-size:12px}}

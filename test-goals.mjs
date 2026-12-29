@@ -36,6 +36,19 @@ const vm=createContext({document:doc,window:{scrollTo(){},location:{hash:''},mat
 runInContext(files.map(read).join('\n'),vm,{timeout:6000});
 assert.match(root.innerHTML,/benedict-medal-premium/);
 assert.match(root.innerHTML,/today-goals/);
+assert.match(root.innerHTML,/Meu projeto de vida/);
+assert.match(root.innerHTML,/Conquistar um bom emprego e construir uma família católica/);
+assert.equal(runInContext('cuiudoLifePlanFor().length',vm),0);
+assert.equal(runInContext("cuiudoLifePlanSave('faith',true)",vm),true);
+assert.equal(runInContext("cuiudoLifePlanSave('study',true)",vm),true);
+assert.equal(runInContext("cuiudoLifePlanSave('invalid',true)",vm),false);
+assert.equal(runInContext('cuiudoLifePlanWeek()',vm),2);
+runInContext('render()',vm);
+assert.match(root.innerHTML,/data-life-plan="faith" checked/);
+assert.equal(runInContext("cuiudoLifePlanFor('2026-11-18').length",vm),0);
+assert.equal(runInContext("cuiudoLifePlanSave('faith',false)",vm),true);
+assert.equal(runInContext('cuiudoLifePlanWeek()',vm),1);
+
 assert.match(root.innerHTML,/cuiudo-goals-chart/);
 assert.match(root.innerHTML,/cuiudo-chart-range/);
 assert.match(root.innerHTML,/cuiudo-goal-form/);

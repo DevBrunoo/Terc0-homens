@@ -207,6 +207,79 @@ function cuiudoEssentialCard(locale){
     (done?'checked ':'')+'aria-label="'+escapeHtml(t[1])+'">'+
    '<span class="goals-essential-label">'+escapeHtml(t[0])+'</span></label></aside>';
 }
+/* Projeto de vida: compromisso diário particular, separado das metas globais. */
+const cuiudoLifePlanKey='terco-projeto-de-vida-v1';
+const cuiudoLifePlanIds=['faith','study','career','relationships','care','review'];
+const cuiudoLifePlanText={
+ pt:{title:'Meu projeto de vida',goal:'Conquistar um bom emprego e construir uma família católica.',
+  tasks:['Rezar o terço e entregar o dia a Deus.','Estudar SAP ou outra habilidade profissional por 60 minutos.','Dar um passo na carreira: enviar 3 candidaturas ou contatar um recrutador.','Praticar a caridade e cultivar vínculos saudáveis, respeitando a liberdade do outro.','Cuidar do corpo, da mente e da rotina de descanso.','Revisar o dia e preparar o próximo passo, sem me punir pelos erros.'],
+  weekly:'A cada semana: participar da Missa dominical, conviver com a comunidade e revisar os avanços na carreira.',
+  encouragement:'Não espere a vida perfeita para começar. Fé, responsabilidade e constância, um dia de cada vez.',
+  local:'Progresso privado · salvo neste aparelho',error:'Não foi possível salvar neste aparelho',done:'concluídas hoje',week:'ações concluídas nos últimos 7 dias'},
+ en:{title:'My life project',goal:'Find a good job and build a Catholic family.',
+  tasks:['Pray the Rosary and entrust the day to God.','Study SAP or another professional skill for 60 minutes.','Take a career step: apply to 3 jobs or contact a recruiter.','Practice charity and nurture healthy relationships, respecting others’ freedom.','Care for your body, mind and rest routine.','Review the day and prepare the next step without punishing yourself for mistakes.'],
+  weekly:'Each week: attend Sunday Mass, take part in your community and review career progress.',
+  encouragement:'Do not wait for a perfect life to begin. Faith, responsibility and consistency, one day at a time.',
+  local:'Private progress · saved on this device',error:'Could not save on this device',done:'completed today',week:'actions completed in the last 7 days'},
+ es:{title:'Mi proyecto de vida',goal:'Conseguir un buen empleo y construir una familia católica.',
+  tasks:['Rezar el rosario y encomendar el día a Dios.','Estudiar SAP u otra habilidad profesional durante 60 minutos.','Dar un paso profesional: enviar 3 candidaturas o contactar a un reclutador.','Practicar la caridad y cultivar relaciones sanas, respetando la libertad ajena.','Cuidar el cuerpo, la mente y el descanso.','Revisar el día y preparar el siguiente paso sin castigarme por los errores.'],
+  weekly:'Cada semana: participar en la misa dominical, convivir con la comunidad y revisar el progreso profesional.',
+  encouragement:'No esperes una vida perfecta para empezar. Fe, responsabilidad y constancia, un día a la vez.',
+  local:'Progreso privado · guardado en este dispositivo',error:'No se pudo guardar en este dispositivo',done:'completadas hoy',week:'acciones completadas en los últimos 7 días'},
+ la:{title:'Propositum vitae meae',goal:'Bonum opus invenire et familiam catholicam constituere.',
+  tasks:['Rosarium orare et diem Deo committere.','Artem professionalem per sexaginta minuta discere.','Tria munera petere vel cum conductore colloqui.','Caritatem exercere et libertatem aliorum revereri.','Corporis, mentis et quietis curam habere.','Diem examinare et proximum gradum parare sine sui damnatione.'],
+  weekly:'Singulis hebdomadis: Missae dominicali interesse, cum communitate vivere et progressum operis examinare.',
+  encouragement:'Fides, officium et constantia, cotidie.',
+  local:'Progressus privatus · in hoc instrumento servatus',error:'Servari non potuit',done:'hodie completa',week:'opera proximis septem diebus completa'}
+};
+function cuiudoLifePlanRead(){
+ try{
+  const data=JSON.parse(localStorage.getItem(cuiudoLifePlanKey)||'{}');
+  return data&&typeof data==='object'&&!Array.isArray(data)?data:{};
+ }catch{return {};}
+}
+function cuiudoLifePlanFor(day=cuiudoGoalDay(),data=cuiudoLifePlanRead()){
+ const values=data[day];
+ return Array.isArray(values)?cuiudoLifePlanIds.filter(id=>values.includes(id)):[];
+}
+function cuiudoLifePlanSave(id,done,day=cuiudoGoalDay()){
+ if(!cuiudoLifePlanIds.includes(id))return false;
+ const all=cuiudoLifePlanRead(),selected=new Set(cuiudoLifePlanFor(day,all));
+ if(done)selected.add(id);else selected.delete(id);
+ if(selected.size)all[day]=[...selected];else delete all[day];
+ try{localStorage.setItem(cuiudoLifePlanKey,JSON.stringify(all));return true;}catch{return false;}
+}
+function cuiudoLifePlanWeek(day=cuiudoGoalDay(),data=cuiudoLifePlanRead()){
+ const end=Date.parse(day+'T12:00:00Z');
+ return Array.from({length:7},(_,i)=>cuiudoLifePlanFor(new Date(end-i*86400000).toISOString().slice(0,10),data).length).reduce((sum,n)=>sum+n,0);
+}
+function cuiudoLifePlanCard(locale){
+ const t=cuiudoLifePlanText[locale]||cuiudoLifePlanText.pt;
+ const day=cuiudoGoalDay(),data=cuiudoLifePlanRead(),done=cuiudoLifePlanFor(day,data),total=cuiudoLifePlanIds.length;
+ return '<section class="goals-obstacle-box goals-life-plan" aria-labelledby="goals-life-title">'+
+  '<header class="goals-obstacle-head"><span class="goals-obstacle-symbol" aria-hidden="true">✦</span>'+
+  '<div><strong id="goals-life-title">'+escapeHtml(t.title)+'</strong><p class="life-plan-goal">'+escapeHtml(t.goal)+'</p></div></header>'+
+  '<p class="life-plan-encouragement">'+escapeHtml(t.encouragement)+'</p>'+
+  '<div class="life-plan-stat"><strong>'+done.length+' / '+total+'</strong> '+escapeHtml(t.done)+'</div>'+
+  '<div class="life-plan-progress" role="progressbar" aria-label="'+escapeHtml(t.done)+'" aria-valuemin="0" aria-valuemax="'+total+'" aria-valuenow="'+done.length+'"><span style="width:'+Math.round(done.length/total*100)+'%"></span></div>'+
+  '<div class="life-plan-list">'+cuiudoLifePlanIds.map((id,i)=>'<label class="life-plan-item"><input type="checkbox" data-life-plan="'+id+'"'+(done.includes(id)?' checked':'')+'><span>'+escapeHtml(t.tasks[i])+'</span></label>').join('')+'</div>'+
+  '<p class="life-plan-weekly">'+escapeHtml(t.weekly)+'</p>'+
+  '<div class="life-plan-footer"><span>'+escapeHtml(t.week)+': '+cuiudoLifePlanWeek(day,data)+'</span><span class="life-plan-status" role="status">'+escapeHtml(t.local)+'</span></div></section>';
+}
+app.addEventListener('change',event=>{
+ const item=event.target,id=item?.dataset?.lifePlan;
+ if(!cuiudoLifePlanIds.includes(id))return;
+ if(cuiudoRefreshGoalDay()){render();return;}
+ if(cuiudoLifePlanSave(id,Boolean(item.checked))){
+  render();
+  app.querySelector?.('[data-life-plan="'+id+'"]')?.focus?.();
+ }else{
+  item.checked=!item.checked;
+  const status=item.closest?.('.goals-life-plan')?.querySelector('.life-plan-status');
+  if(status)status.textContent=(cuiudoLifePlanText[cuiudoLocale()]||cuiudoLifePlanText.pt).error;
+ }
+});
+
 /* Cristiano Ronaldo, entrevista à TVI em agosto de 2014. */
 const cuiudoRonaldoQuote={
  pt:['"Tenho de pensar que sou o melhor. Posso não ser, mas na minha cabeça sou o melhor."','Cristiano Ronaldo · TVI, 2014'],
@@ -634,6 +707,7 @@ function cuiudoGoalChecklist(){
   '<span>'+escapeHtml(t.complete)+'</span></div></div>'+
   cuiudoAlternatingQuotes(l)+
   cuiudoEssentialCard(l)+
+  cuiudoLifePlanCard(l)+
   '<form id="cuiudo-goal-form" class="today-goals-form"><label class="sr-only" for="cuiudo-goal-text">'+escapeHtml(t.label)+'</label>'+
   '<input id="cuiudo-goal-text" name="goal" maxlength="180" required autocomplete="off" placeholder="'+escapeHtml(t.placeholder)+'">'+
   '<label class="goal-create-priority" for="cuiudo-goal-priority">'+escapeHtml(cuiudoCreatePriorityText[l].label)+
