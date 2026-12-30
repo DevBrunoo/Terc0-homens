@@ -238,18 +238,25 @@ function cuiudoLifePlanRead(){
   return data&&typeof data==='object'&&!Array.isArray(data)?data:{};
  }catch{return {};}
 }
+function cuiudoLifePlanValidDay(day){
+ if(typeof day!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(day))return false;
+ const parsed=new Date(day+'T12:00:00Z');
+ return Number.isFinite(parsed.getTime())&&parsed.toISOString().slice(0,10)===day;
+}
 function cuiudoLifePlanFor(day=cuiudoGoalDay(),data=cuiudoLifePlanRead()){
- const values=data[day];
+ if(!cuiudoLifePlanValidDay(day)||!data||typeof data!=='object'||Array.isArray(data))return [];
+ const values=Object.prototype.hasOwnProperty.call(data,day)?data[day]:null;
  return Array.isArray(values)?cuiudoLifePlanIds.filter(id=>values.includes(id)):[];
 }
 function cuiudoLifePlanSave(id,done,day=cuiudoGoalDay()){
- if(!cuiudoLifePlanIds.includes(id))return false;
+ if(!cuiudoLifePlanIds.includes(id)||!cuiudoLifePlanValidDay(day))return false;
  const all=cuiudoLifePlanRead(),selected=new Set(cuiudoLifePlanFor(day,all));
  if(done)selected.add(id);else selected.delete(id);
  if(selected.size)all[day]=[...selected];else delete all[day];
  try{localStorage.setItem(cuiudoLifePlanKey,JSON.stringify(all));return true;}catch{return false;}
 }
 function cuiudoLifePlanWeek(day=cuiudoGoalDay(),data=cuiudoLifePlanRead()){
+ if(!cuiudoLifePlanValidDay(day))return 0;
  const end=Date.parse(day+'T12:00:00Z');
  return Array.from({length:7},(_,i)=>cuiudoLifePlanFor(new Date(end-i*86400000).toISOString().slice(0,10),data).length).reduce((sum,n)=>sum+n,0);
 }

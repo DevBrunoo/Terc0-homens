@@ -48,6 +48,11 @@ assert.match(root.innerHTML,/data-life-plan="faith" checked/);
 assert.equal(runInContext("cuiudoLifePlanFor('2026-11-18').length",vm),0);
 assert.equal(runInContext("cuiudoLifePlanSave('faith',false)",vm),true);
 assert.equal(runInContext('cuiudoLifePlanWeek()',vm),1);
+assert.equal(runInContext("cuiudoLifePlanSave('faith',true,'2026-02-30')",vm),false);
+assert.equal(runInContext("cuiudoLifePlanSave('faith',true,'__proto__')",vm),false);
+assert.equal(runInContext("cuiudoLifePlanWeek('invalid')",vm),0);
+assert.equal(runInContext("cuiudoLifePlanFor('2026-11-17',null).length",vm),0);
+assert.equal(runInContext("cuiudoLifePlanFor('2026-11-17',{'2026-11-17':['faith','faith','bad']}).length",vm),1);
 
 assert.match(root.innerHTML,/cuiudo-goals-chart/);
 assert.match(root.innerHTML,/cuiudo-chart-range/);
