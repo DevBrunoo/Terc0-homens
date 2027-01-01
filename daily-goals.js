@@ -209,25 +209,25 @@ function cuiudoEssentialCard(locale){
 }
 /* Projeto de vida: compromisso diário particular, separado das metas globais. */
 const cuiudoLifePlanKey='terco-projeto-de-vida-v1';
-const cuiudoLifePlanIds=['faith','study','career','relationships','care','review'];
+const cuiudoLifePlanIds=['faith','study','career','care','review'];
 const cuiudoLifePlanText={
  pt:{title:'Meu projeto de vida',goal:'Conquistar um bom emprego e construir uma família católica.',
-  tasks:['Rezar o terço e entregar o dia a Deus.','Estudar SAP ou outra habilidade profissional por 60 minutos.','Dar um passo na carreira: enviar 3 candidaturas ou contatar um recrutador.','Praticar a caridade e cultivar vínculos saudáveis, respeitando a liberdade do outro.','Cuidar do corpo, da mente e da rotina de descanso.','Revisar o dia e preparar o próximo passo, sem me punir pelos erros.'],
+  tasks:['Rezar o terço e entregar o dia a Deus.','Estudar SAP ou outra habilidade profissional por 60 minutos.','Dar um passo na carreira: enviar 3 candidaturas ou contatar um recrutador.','Cuidar do corpo, da mente e da rotina de descanso.','Revisar o dia e preparar o próximo passo, sem me punir pelos erros.'],
   weekly:'A cada semana: participar da Missa dominical, conviver com a comunidade e revisar os avanços na carreira.',
   encouragement:'Não espere a vida perfeita para começar. Fé, responsabilidade e constância, um dia de cada vez.',
   local:'Progresso privado · salvo neste aparelho',error:'Não foi possível salvar neste aparelho',done:'concluídas hoje',week:'ações concluídas nos últimos 7 dias'},
  en:{title:'My life project',goal:'Find a good job and build a Catholic family.',
-  tasks:['Pray the Rosary and entrust the day to God.','Study SAP or another professional skill for 60 minutes.','Take a career step: apply to 3 jobs or contact a recruiter.','Practice charity and nurture healthy relationships, respecting others’ freedom.','Care for your body, mind and rest routine.','Review the day and prepare the next step without punishing yourself for mistakes.'],
+  tasks:['Pray the Rosary and entrust the day to God.','Study SAP or another professional skill for 60 minutes.','Take a career step: apply to 3 jobs or contact a recruiter.','Care for your body, mind and rest routine.','Review the day and prepare the next step without punishing yourself for mistakes.'],
   weekly:'Each week: attend Sunday Mass, take part in your community and review career progress.',
   encouragement:'Do not wait for a perfect life to begin. Faith, responsibility and consistency, one day at a time.',
   local:'Private progress · saved on this device',error:'Could not save on this device',done:'completed today',week:'actions completed in the last 7 days'},
  es:{title:'Mi proyecto de vida',goal:'Conseguir un buen empleo y construir una familia católica.',
-  tasks:['Rezar el rosario y encomendar el día a Dios.','Estudiar SAP u otra habilidad profesional durante 60 minutos.','Dar un paso profesional: enviar 3 candidaturas o contactar a un reclutador.','Practicar la caridad y cultivar relaciones sanas, respetando la libertad ajena.','Cuidar el cuerpo, la mente y el descanso.','Revisar el día y preparar el siguiente paso sin castigarme por los errores.'],
+  tasks:['Rezar el rosario y encomendar el día a Dios.','Estudiar SAP u otra habilidad profesional durante 60 minutos.','Dar un paso profesional: enviar 3 candidaturas o contactar a un reclutador.','Cuidar el cuerpo, la mente y el descanso.','Revisar el día y preparar el siguiente paso sin castigarme por los errores.'],
   weekly:'Cada semana: participar en la misa dominical, convivir con la comunidad y revisar el progreso profesional.',
   encouragement:'No esperes una vida perfecta para empezar. Fe, responsabilidad y constancia, un día a la vez.',
   local:'Progreso privado · guardado en este dispositivo',error:'No se pudo guardar en este dispositivo',done:'completadas hoy',week:'acciones completadas en los últimos 7 días'},
  la:{title:'Propositum vitae meae',goal:'Bonum opus invenire et familiam catholicam constituere.',
-  tasks:['Rosarium orare et diem Deo committere.','Artem professionalem per sexaginta minuta discere.','Tria munera petere vel cum conductore colloqui.','Caritatem exercere et libertatem aliorum revereri.','Corporis, mentis et quietis curam habere.','Diem examinare et proximum gradum parare sine sui damnatione.'],
+  tasks:['Rosarium orare et diem Deo committere.','Artem professionalem per sexaginta minuta discere.','Tria munera petere vel cum conductore colloqui.','Corporis, mentis et quietis curam habere.','Diem examinare et proximum gradum parare sine sui damnatione.'],
   weekly:'Singulis hebdomadis: Missae dominicali interesse, cum communitate vivere et progressum operis examinare.',
   encouragement:'Fides, officium et constantia, cotidie.',
   local:'Progressus privatus · in hoc instrumento servatus',error:'Servari non potuit',done:'hodie completa',week:'opera proximis septem diebus completa'}
